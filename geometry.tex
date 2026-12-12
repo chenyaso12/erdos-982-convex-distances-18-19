@@ -1,0 +1,173 @@
+\section{The enclosing disk and its cap chains}\label{sec:geometry}
+
+Let \(D\) be a smallest enclosing disk of the vertices, with centre \(M\).
+For a chord \(EF\) of \(D\), its \emph{minor cap} is the part of \(D\)
+on the opposite side of the chord from \(M\), including the chord. For a
+diameter either side can be chosen. A cap chain consists of \(E,F\) and
+the polygon vertices between them on the chosen side, in boundary order.
+
+\begin{lemma}[Chord order in a cap]\label{lem:cap}
+If \(X,Y,Z\) occur in this order on a cap chain, then
+\[
+ |XZ|^2\ge |XY|^2+|YZ|^2 .
+\]
+In particular the outer chord is strictly longer than each of the
+two inner chords.
+\end{lemma}
+\begin{proof}
+Put \(E=(-a,0)\), \(F=(a,0)\) and \(M=(0,-b)\), where
+\(a>0\) and \(b\ge0\). A point \((x,y)\) of the cap satisfies
+\(y\ge0\) and \(x^2+y^2+2by\le a^2\). The cap therefore lies in the
+closed disk with diameter \(EF\), so \(\angle EYF\ge\pi/2\).
+In a strictly convex polygon the rays from a vertex to the other
+vertices occur in their boundary order within its interior angle.
+At \(Y\), the rays to \(E,F\) consequently lie in the closed angle
+\(XYZ\), also when \(X=E\) or \(Z=F\). It follows that
+\(\angle XYZ\ge\pi/2\). The cosine rule proves the assertion, and both
+summands on the right are positive.
+\end{proof}
+
+\begin{lemma}[The seven cap triples]\label{lem:cases}
+Suppose each vertex of a strictly convex eighteen-point set sees at most
+eight distinct positive distances. Three vertices \(A,B,C\) lie on the
+boundary of \(D\) with \(M\) strictly inside their triangle. After a
+choice of starting vertex and orientation, the numbers of interior
+vertices on the cap chains \(AB,BC,CA\) are one of
+\begin{equation}\label{eq:cap-triples}
+\begin{gathered}
+ (7,7,1),\quad(7,6,2),\quad(7,5,3),\quad(7,4,4),\\
+ (6,6,3),\quad(6,5,4),\quad(5,5,5).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The convex hull of the boundary contacts contains \(M\). Otherwise a
+strict separating line gives a direction in which a sufficiently small
+translation of \(M\) decreases its distance to every contact. Finiteness
+gives a positive margin for all remaining vertices, so the radius could
+be decreased. By the planar Carath\'eodory theorem, a minimal set of
+contacts whose convex hull contains \(M\) consists either of two
+antipodal points or of three points with \(M\) strictly inside their
+triangle.
+
+In the antipodal case at least eight of the other sixteen vertices lie
+on one side of the diameter. From one endpoint, the distances to these
+vertices in boundary order and then to the other endpoint strictly
+increase by Lemma~\ref{lem:cap}. This gives nine distinct distances.
+In the remaining case the support triangle \(ABC\) contains its
+circumcentre in its interior and is therefore acute. Each polygon chain
+between successive supports lies on the side of their chord opposite
+the third support, hence in the corresponding minor cap. A chain with
+\(t\) interior vertices gives \(t+1\) strictly increasing positive
+distances from its first endpoint. Thus every chain has at most seven
+interior vertices. The three counts sum to fifteen. Permuting the three
+supports by rotation and reversal permits the counts to be written in
+decreasing order, which gives exactly \eqref{eq:cap-triples}.
+The argument applies in the presence of further boundary contacts.
+\end{proof}
+
+For the last triple in \eqref{eq:cap-triples}, permuting the supports
+also preserves all three counts. In this case the labels may in addition
+be chosen so that \(|AB|\ge |BC|\ge |CA|\), including ties.
+
+\subsection{A comparison across two cap chains}
+
+The following implication uses the enclosing circle to compare distances
+on two different chains. In particular, its conclusion remains strict
+when some of its distance hypotheses hold with equality.
+
+\begin{lemma}[Three-support reflection]\label{lem:reflection}
+Let \(O,E,F\) be three polygon vertices on the enclosing circle whose
+triangle contains the centre strictly. Let \(T\) be an interior vertex
+of the cap chain \(EF\), and \(Z\) an interior vertex of the cap chain
+\(OE\). Then
+\[
+ |OT|\le\min\{|OE|,|OF|,|OZ|\}\quad\Longrightarrow\quad |EZ|<|ET|.
+\]
+\end{lemma}
+\begin{proof}
+Figure~\ref{fig:reflection} shows the two reflections used in the proof.
+Let the positive horizontal axis run from \(O\) to its perpendicular
+projection on \(EF\). The support triangle is acute, so that projection
+is strictly between \(E\) and \(F\). Choose the positive vertical
+direction towards \(E\). In these coordinates
+\[
+ O=(0,0),\qquad E=(h,p),\qquad F=(h,-q),\qquad h,p,q>0 .
+\]
+Writing \(d=2M\) in these coordinates, the disk has equation
+\(\lVert X\rVert^2\le d\cdot X\). Its boundary passes through \(E,F\),
+so \(d=(h+pq/h,p-q)\). Put \(T=(t,z)\) and \(s=|OT|\).
+The interior vertex \(T\) of the chain \(EF\) lies strictly on the side
+of \(EF\) opposite \(O\), by strict convexity. Thus \(t>h\). Both
+length bounds at \(O\) give
+\[
+ t^2+z^2\le h^2+\min(p^2,q^2),\qquad |z|<\min(p,q).
+\]
+This also covers equal support lengths.
+
+For \(G=E,F\), let \(\sigma_G\) denote reflection in \(OG\). The
+identity \(d\cdot G=\lVert G\rVert^2\) gives
+\(\sigma_G d=2G-d\). Substitution yields
+\begin{align*}
+ \lVert\sigma_E T\rVert^2-d\cdot\sigma_E T
+     &=(t-h)(t+pq/h)+(z-p)(z-q)>0,\\
+ \lVert\sigma_F T\rVert^2-d\cdot\sigma_F T
+     &=(t-h)(t+pq/h)+(z+p)(z+q)>0 .
+\end{align*}
+In each line the first product is positive. The two factors of the
+second product have the same sign because \(|z|<\min(p,q)\).
+Both reflections therefore lie strictly outside the disk.
+
+For either \(G\) in \(\{E,F\}\), consider an interior vertex \(Z\) of
+the chain \(OG\) satisfying \(s\le |OZ|\).
+Measure an angle \(\delta\) from \(OG\) towards the exterior of the
+support triangle. A point at radius \(u>0\) on this ray lies in the
+disk exactly when
+\[
+ u\le f(\delta)=|OG|\cos\delta-\lambda\sin\delta .
+\]
+Indeed the component of \(d\) along \(OG\) is \(|OG|\), and its
+component towards the exterior is \(-\lambda<0\) because \(M\) is
+strictly inside the triangle. The function \(f\) decreases strictly
+on \([0,\pi/2)\). The ray \(OZ\) lies strictly on the exterior side
+of \(OG\) by convexity. The ray \(OT\) lies strictly between \(OE\)
+and \(OF\) by boundary order. Its reflection in \(OG\) therefore
+also lies on the exterior side. The angular deviations of \(OZ\) and
+\(O\sigma_G T\) from \(OG\) are \(\delta_Z=\angle GOZ\) and
+\(\delta_T=\angle GOT\), respectively. The first is acute because
+the cap \(OG\) lies in the disk with diameter \(OG\). The second is
+smaller than the acute angle \(EOF\). The exterior position of
+\(\sigma_G T\) and the hypothesis on \(|OZ|\) give
+\[
+ f(\delta_T)<s\le |OZ|\le f(\delta_Z).
+\]
+Thus \(\delta_Z<\delta_T\). At radius \(s\) on \(OZ\), the point
+\(Z'\) satisfies \(|GZ'|<|G\sigma_G T|=|GT|\) by the cosine rule.
+The strict sign comes from the angle comparison at this common positive
+radius, even when \(s=|OZ|\). The same rule
+gives the squared distance to \(G\) on this ray as
+\[
+ |OG|^2+u^2-2u\,|OG|\cos\delta_Z .
+\]
+Containment in the disk with diameter \(OG\) gives
+\(|OZ|\le |OG|\cos\delta_Z\). The displayed expression is therefore
+nonincreasing for \(s\le u\le |OZ|\), so
+\(|GZ|\le |GZ'|<|GT|\). Taking \(G=E\) proves the claim.
+\end{proof}
+
+For the specified chain \(OE\), Lemma~\ref{lem:cap} gives
+\(|OZ|<|OE|\). Thus the two assumptions \(|OT|\le |OZ|\) and
+\(|OT|\le |OF|\) already imply all three length bounds in the lemma.
+We retain its symmetric three-bound form in the Boolean encoding.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{reflection.png}
+\caption{Three-support reflection. In (a) the two cap chains are
+\(O,Z,E\) and \(E,T,F\). Dashed segments end at the reflected points.
+Panel (b) rotates \(OE\) to horizontal and shows directions only.
+The example has \(O=(0,0)\), \(E=(4,4)\), \(F=(4,-3)\), \(T=(5,0)\)
+and \(Z=(3,4)\). Even with \(|OT|=|OF|=|OZ|\), one has
+\(|EZ|=1<\sqrt{17}=|ET|\).}
+\label{fig:reflection}
+\end{figure}

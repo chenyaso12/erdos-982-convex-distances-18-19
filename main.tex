@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Pinned distances in convex polygons with eighteen or nineteen vertices}
+\author{Pengcheng Chen}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every strictly convex eighteen-point set has a vertex from
+which at least nine distinct distances occur. The regular eighteen-gon
+attains the bound. In a hypothetical
+counterexample, three vertices on a smallest enclosing circle would divide
+the boundary into three chains. Their sizes admit just seven triples up to symmetry. For each
+case we encode comparisons of distances from each vertex using eight ranks.
+The balanced cases require additional comparisons among chords of four or
+five vertices. We give exact angle identities for the five-point rules and
+supply a finite refutation for each of the seven cases. As a corollary
+of deletion, the optimum for nineteen points is also nine, and at least
+two distinct vertices of every such set each determine nine or more distances.
+\end{abstract}
+
+\section{The extremal question}
+For a finite set \(P\) in strictly convex position in the Euclidean plane,
+write
+\[
+ D_P(x)=\{\,|x-y|:y\in P,\ y\ne x\,\},\qquad
+ f(n)=\min_{|P|=n}\ \max_{x\in P}|D_P(x)|.
+\]
+Here each point of \(P\) is a vertex of its convex hull. A distance is
+counted once at \(x\), regardless of how many vertices realise it.
+Erd\H{o}s conjectured that \(f(n)\ge\lfloor n/2\rfloor\) \cite{erdos}.
+The regular \(n\)-gon gives the matching upper bound for every \(n\).
+Dumitrescu's bound \(\lceil(13n-6)/36\rceil\) gives seven at each of
+the two orders considered here \cite{dumitrescu}. Nivasch, Pach, Pinchasi
+and Zerbib subsequently improved the asymptotic coefficient \cite{nppz}.
+A public computational study reports verification through thirteen vertices
+and records Fishburn's earlier result for eight \cite{smallcases}.
+The enclosing-disk argument used here bounds each cap chain by \(m-2\)
+interior vertices in a counterexample on \(2m\) vertices. Three such chains
+account for the \(2m-3\) non-support vertices. At fourteen and sixteen
+vertices this gives four and five unordered triples, respectively.
+A separate project manuscript (ED-021), with nine locally checked
+certificates, obtains \(f(14)=f(15)=7\) and \(f(16)=f(17)=8\) using
+the basic comparison rules. We mention those internal results to explain
+the choice of order. The proof here is self-contained. At eighteen the
+seven cap triples include balanced cases for which our certificates use
+additional four- and five-vertex rules. The conjecture for arbitrary order
+remains open.
+
+\begin{theorem}\label{thm:main}
+For strictly convex point sets in the plane, \(f(18)=9\).
+\end{theorem}
+
+All seven computations in this paper concern eighteen vertices. There are
+two parts to their interpretation. First, a geometric argument shows that
+every potential counterexample satisfies one of seven systems of chord
+comparisons. Second, the certificate for each system derives the empty
+clause from its Boolean encoding. This division allows the
+finite step to be checked without either approximating coordinates or
+repeating a search for certificates.
+
+\input{geometry}
+
+\section{Encoding a vertex with at most eight distances}\label{sec:encoding}
+Number the vertices \(0,\ldots,17\) in cyclic order. For a triple
+\((a,b,c)\) from Lemma~\ref{lem:cases}, choose support labels
+\(A=0,\ B=a+1,\ C=a+b+2\). A counterexample assigns each \(x\ne p\)
+a rank \(r_p(x)\in\{0,\ldots,7\}\) by sorting the distinct distances
+from \(p\), starting at zero. Two vertices equidistant from \(p\) get
+the same rank. Each vertex has its own ranking, so the ranks given to
+the same chord by its two endpoints may differ.
+
+Write \(H_{px,k}=[r_p(x)\ge k]\) for \(1\le k\le7\) and
+\(L_{p;xy}=[r_p(x)<r_p(y)]\) for distinct \(p,x,y\).
+There are \(18\cdot17\cdot7=2142\) threshold variables and
+\(18\cdot17\cdot16=4896\) comparison variables. Set \(H_{px,0}\) to
+true and \(H_{px,8}\) to false as logical constants. Use the implications
+\begin{align*}
+ H_{px,k+1}&\ \Longrightarrow\ H_{px,k} &&(1\le k\le6),\\
+ L_{p;xy}\land H_{px,k}&\ \Longrightarrow\ H_{py,k+1} &&(0\le k\le7),\\
+ \neg L_{p;xy}\land H_{py,k}&\ \Longrightarrow\ H_{px,k} &&(1\le k\le7).
+\end{align*}
+A nonincreasing threshold word identifies one integer rank. If \(L_{p;xy}\)
+is true, using \(k=r_p(x)\) in the second line forces \(r_p(y)>r_p(x)\).
+If \(L_{p;xy}\) is false, the last line forces \(r_p(y)\le r_p(x)\),
+including the case \(r_p(y)=0\). These clauses therefore give the intended
+strict comparison in both directions.
+
+\subsection{Geometric clauses common to the seven cases}
+In the following rules \(px\) denotes the length \(|p-x|\). Each rule uses
+distinct vertices. A weak comparison \(px\le py\) is the literal
+\(\neg L_{p;yx}\). Implications below are read as disjunctions by negating
+their premises.
+
+\paragraph{Cap order.}
+For \(x,y,z\) in that order along any one closed cap chain, add
+\(L_{x;yz}\) and \(L_{z;yx}\) by Lemma~\ref{lem:cap}.
+
+\paragraph{Polar order.}
+At a vertex \(o\), choose rays \(op,ox,oy\) with \(ox\) between the
+other two. Strict convexity places them within an angle less than \(\pi\)
+and determines this order from the cyclic labels. If \(ox=oy\), or if
+\(op\le ox<oy\), then \(px<py\). Indeed, a point at radius \(u\) making
+angle \(\theta\) with \(op\) has squared distance
+\(op^2+u^2-2(op)u\cos\theta\) from \(p\). This is strictly increasing
+in \(\theta\) on \([0,\pi]\) for \(u>0\), and nondecreasing in \(u\) for
+\(u\ge op\). The two clauses are
+\[
+ L_{o;xy}\lor L_{o;yx}\lor L_{p;xy},\qquad
+ L_{o;xp}\lor\neg L_{o;xy}\lor L_{p;xy}.
+\]
+
+\paragraph{Support reflection.}
+For each ordering \(o,e,f\) of the three supports, take \(z\) internal to
+the cap chain with endpoints \(o,e\) and \(t\) internal to that with
+endpoints \(e,f\). Lemma~\ref{lem:reflection} gives
+\[
+ L_{o;et}\lor L_{o;ft}\lor L_{o;zt}\lor L_{e;zt}.
+\]
+
+\paragraph{Perpendicular bisector.}
+Let \(p,q\) be consecutive internal vertices, in this order, on a directed
+boundary chain from \(x\) to \(y\). Its endpoints lie on opposite sides
+of their perpendicular bisector. This line intersects the interior of the
+polygon, so it has exactly two boundary intersections, one on each chain
+from \(x\) to \(y\). Once the chain reaches the bisector, every later
+vertex on it is strictly nearer \(y\). Thus \(py\le px\) implies
+\(qy<qx\), giving \(L_{p;xy}\lor L_{q;yx}\).
+
+\paragraph{Three sides of a triangle.}
+For distinct \(x,y,z\), order the lengths of the three actual segments.
+If \(xy\le xz\le zy\), then \(yx\le yz\), strictly if either hypothesis
+is strict. For every ordered triple the three resulting clauses are
+\begin{align*}
+ &L_{x;zy}\lor L_{z;yx}\lor\neg L_{y;zx},\\
+ &\neg L_{x;yz}\lor L_{z;yx}\lor L_{y;xz},\\
+ &L_{x;zy}\lor\neg L_{z;xy}\lor L_{y;xz}.
+\end{align*}
+Here one comparison at \(x\) and one at \(z\) jointly constrain the row
+at \(y\). The additional rules below make use of larger sets of chords in
+the same way.
+
+\input{finite-cases}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+Chain sizes & Input rows & Distinct clauses & Proof formats\\
+\midrule
+\((7,7,1)\) & 143\,708 & 131\,756 & LRAT\\
+\((7,6,2)\) & 143\,668 & 131\,716 & LRAT\\
+\((7,5,3)\) & 143\,644 & 131\,692 & LRAT\\
+\((7,4,4)\) & 143\,636 & 131\,684 & LRAT\\
+\((6,6,3)\) & 155\,872 & 141\,760 & DRAT and LRAT\\
+\((6,5,4)\) &  32\,179 & 31\,506 & DRAT and LRAT\\
+\((5,5,5)\) &  33\,027 & 32\,270 & DRAT and LRAT\\
+\bottomrule
+\end{tabular}
+\caption{The seven refuted inputs. Each has the same 7\,038 named variables.
+Distinct clauses are counted after sorting their literals. The original row
+order and all repeated rows are retained for proof checking, since proof
+hints refer to row numbers. When a clause follows from several rules the
+source audit assigns all its copies to the first matching rule.}
+\label{tab:inputs}
+\end{table}
+
+\section{Proof of the extremal result}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose some strictly convex eighteen-point set has at most eight distances
+from each vertex. Choose the supports and labelling of
+Lemma~\ref{lem:cases}, with the extra side ordering in the equal-chain
+case. Substitute the actual local ranks in Section~\ref{sec:encoding}.
+They satisfy each threshold and comparison clause. The common geometric
+rules and the additional clauses of Section~\ref{sec:finite} hold for
+those same distances, so every clause of the input for this case is true.
+For each of the seven inputs the accompanying proof derives the empty
+clause. This proves the lower bound. For the upper bound, put the vertices on a
+regular \(n\)-gon of circumradius \(R\). From each vertex the distinct
+distances are \(2R\sin(\pi j/n)\), \(1\le j\le\lfloor n/2\rfloor\).
+They strictly increase over this range, giving exactly nine for \(n=18\).
+\end{proof}
+
+\begin{corollary}\label{cor:nineteen}
+For strictly convex point sets in the plane, \(f(19)=9\). Every such nineteen-point set contains at least two vertices
+that each determine at least nine distances to the other vertices.
+\end{corollary}
+\begin{proof}
+Delete any vertex. The remaining eighteen points are still strictly
+convex, so Theorem~\ref{thm:main} gives a witness among them. Restoring
+the deleted vertex preserves all distances seen by that witness.
+Now delete the first witness itself and apply the theorem to the new
+eighteen-point set. This gives a second, distinct witness in the original
+set. The regular nineteen-gon attains nine by the chord formula above.
+\end{proof}
+
+\paragraph{What the certificates establish.}
+The geometric obligation is that every counterexample admits one of the
+seven labellings and satisfies every input clause for that labelling.
+Lemmas~\ref{lem:cap}--\ref{lem:reflection} justify the reduction and the
+support comparisons. Sections~\ref{sec:encoding} and~\ref{sec:finite}
+justify the remaining rules. The source audit then checks the integer
+identities, the variable dictionary and the membership of each supplied
+clause in these families. A reduced formula suffices since a geometric
+counterexample would also satisfy its subset of clauses. A false geometric
+implication could invalidate this step even if a Boolean proof passes.
+
+The Boolean obligation is to derive the empty clause from each exact
+input in Table~\ref{tab:inputs}. The supplement supplies LRAT for every
+case, and the original DRAT traces for the last three. Its default
+\texttt{verify.py} command checks the geometry and replays LRAT with
+\texttt{lrat-check}. The option \texttt{--from-drat} checks the original
+traces with \texttt{drat-trim} and reconstructs their LRAT hints.
+\texttt{manifest.json} records SHA-256 for the uncompressed formulas,
+variable map and proofs. The supplement documents checker versions and
+source hashes. A second checker, \texttt{cake\_lpr} \cite{cake}, accepted
+all seven pairs. The supplement gives its output and the hashes of the
+files it checked.
+The proof checker takes a clause file and a proof trace
+as its inputs. Correctness of the geometric lemmas requires the separate
+mathematical argument above.
+
+\paragraph{Provenance.}
+The enclosing-disk reduction and the four cases with a chain of seven
+interior vertices come from project records ED-021 and ED-022. The other
+three cases and their geometric checks are recorded in the subsequent
+project notes P42 and P43.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s.
+On sets of distances of \(n\) points.
+\emph{Amer. Math. Monthly} \textbf{53} (1946), 248--250.
+\href{https://doi.org/10.1080/00029890.1946.11991674}{doi:10.1080/00029890.1946.11991674}.
+\bibitem{dumitrescu} A. Dumitrescu.
+On distinct distances from a vertex of a convex polygon.
+\emph{Discrete Comput. Geom.} \textbf{36} (2006), 503--509.
+\href{https://doi.org/10.1007/s00454-006-1262-y}{doi:10.1007/s00454-006-1262-y}.
+\bibitem{nppz} G. Nivasch, J. Pach, R. Pinchasi and S. Zerbib.
+The number of distinct distances from a vertex of a convex polygon.
+\emph{J. Comput. Geom.} \textbf{4} (2013), 1--12.
+\href{https://arxiv.org/abs/1207.1266}{arXiv:1207.1266}.
+\bibitem{smallcases} Paulee314.
+\emph{Erd\H{o}s Problem \#982 for small \(n\): a computer verification
+up to \(n=13\)}. Project repository, 2026.
+\href{https://github.com/Paulee314/erdos982/blob/9669703f95d178c1efaa5c9f2bdbe17da1c9c707/README.md}{Revision 9669703 (3 December 2026)}.
+\bibitem{cake} Y. K. Tan.
+\emph{cake\_lpr}, verified propagation redundancy checker.
+\href{https://github.com/tanyongkiam/cake_lpr/tree/033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2}{Checker source at revision 033aad5}.
+\end{thebibliography}
+\end{document}
